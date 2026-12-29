@@ -41,7 +41,20 @@ label.task span{min-width:0;font-weight:700}label.task small{display:block;color
 #xQ{font:700 1.35rem/1.35 "Bricolage Grotesque",sans-serif;white-space:pre-wrap;margin:14px 0}
 #xRec{color:var(--rec);font-weight:700}
 audio{width:100%;margin:6px 0}
+#gate{max-width:440px;margin:auto;padding:24px max(16px,env(safe-area-inset-left,0px))}#rJoin{display:inline-block;background:var(--accent);color:var(--on);border-radius:12px;padding:10px 16px;font-weight:700;text-decoration:none}
 </style>
+<div id="gate" hidden><section>
+<h2>Ro'yxatdan o'tish</h2>
+<form id="reg">
+<p><input type="text" id="rName" aria-label="Ismingiz" placeholder="Ismingiz" maxlength="60" required></p>
+<p><input type="text" id="rUser" aria-label="Telegram username" placeholder="@telegram_username" pattern="@?[A-Za-z0-9_]{5,32}" maxlength="33" required></p>
+<p>Davom etish uchun Telegram kanalimizga obuna bo'ling.</p>
+<p><a id="rJoin" href="https://t.me/Ielts_challanges" target="_blank" rel="noopener">Kanalga obuna bo'lish</a></p>
+<p><label><input type="checkbox" id="rOk" required> Kanalga obuna bo'ldim</label></p>
+<p class="mute">Ism va username faqat shu brauzerda saqlanadi.</p>
+<button class="p" id="rGo">Davom etish</button>
+<p class="mute" id="rMsg" role="status"></p>
+</form></section></div>
 <main>
 <header><h1>Band Seven planner</h1><p>Your road to IELTS 7+</p><p id="status" class="mute" role="status">Loading your saved work…</p></header>
 <nav id="tabs" aria-label="Sections"></nav>
@@ -257,6 +270,14 @@ async function listRecs(){const saved=await store("getAll")||[],all=[...saved,..
   if(!window.claude){const l=el("a","Download");l.href=u;l.download="speaking-"+r.date+(r.blob.type.includes("mp4")?".m4a":".webm");l.style.color="var(--accent)";row.append(l)}
   d.append(row);return d}):[el("p","No recordings yet. Start a test to make your first one.","mute")]))}
 idle();listRecs();
+if(!window.claude){
+ let ok=false;try{ok=!!localStorage.getItem("band7reg")}catch(e){}
+ if(!ok){const main=document.querySelector("main");main.hidden=true;$("gate").hidden=false;let joined=false;
+  $("rJoin").onclick=()=>{joined=true;$("rMsg").textContent=""};
+  $("reg").onsubmit=e=>{e.preventDefault();if(!joined){$("rMsg").textContent="Avval «Kanalga obuna bo'lish» tugmasini bosing.";return}
+   try{localStorage.setItem("band7reg",JSON.stringify({name:$("rName").value.trim(),user:$("rUser").value.trim()}))}catch(e){}
+   $("gate").hidden=true;main.hidden=false}}
+}
 function del(id){const b=el("button","Delete");b.onclick=()=>{if(b.textContent==="Delete"){b.textContent="Tap again to delete"}else save(id,null)};return b}
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
 function jump(){const s=new Date((get("settings").date||$("startDate").value)+"T00:00"),n=Math.floor((Date.now()-s)/864e5)+1;day=Math.min(60,Math.max(1,n||1))}
