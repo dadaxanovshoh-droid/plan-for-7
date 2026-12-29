@@ -7,39 +7,45 @@
 <meta name="claude:search" content="A 60-day IELTS study planner. Tick a daily checklist, follow a timetable, time study sessions, read study methods, and save mock scores, mistakes and essays. IELTS tracker and study schedule.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
-/* layout: header with 30-day answer-sheet strip, tabs, one column */
-:root{--bg:#f3f6f4;--card:#fff;--fg:#14261f;--mute:#56695f;--line:#cfdbd4;--accent:#0d6b54;--on:#fff;--mark:#ffe36e}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a16;--card:#17241f;--fg:#e8f1ec;--mute:#9db1a7;--line:#2c3f37;--accent:#55c9a6;--on:#08130f;--mark:#6b5a0c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1a16;--card:#17241f;--fg:#e8f1ec;--mute:#9db1a7;--line:#2c3f37;--accent:#55c9a6;--on:#08130f;--mark:#6b5a0c;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
-main{max-width:720px;margin:auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0 0 8px}h1{font-size:2rem}h2{font-size:1.3rem}h3{font-size:1.05rem}
-p{margin:0 0 8px}.mute{color:var(--mute);font-size:.9rem}
-section,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:12px}
-.view{background:none;border:0;padding:0;margin:0}
-button,input,select,textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
-button{cursor:pointer}button.p,nav button[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+/* layout: ink header card, sticky pill tabs, stacked soft cards */
+:root{--bg:#eef0f7;--card:#fff;--fg:#141a33;--mute:#5a6183;--line:#dde0ee;--accent:#3a46e0;--on:#fff;--mark:#c9f26b;--markfg:#1c2a05;--hero:#141a33;--herofg:#fff;--rec:#d92d4a;--soft:#f5f6fc;--shadow:0 1px 2px #141a3310,0 8px 24px #141a330d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0f1e;--card:#161a30;--fg:#eceefb;--mute:#9ba2c4;--line:#2a2f4d;--accent:#8b95ff;--on:#0c0f1e;--mark:#c9f26b;--hero:#1f2442;--rec:#ff6b81;--soft:#1d2139;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0f1e;--card:#161a30;--fg:#eceefb;--mute:#9ba2c4;--line:#2a2f4d;--accent:#8b95ff;--on:#0c0f1e;--mark:#c9f26b;--hero:#1f2442;--rec:#ff6b81;--soft:#1d2139;--shadow:none;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}h1{font-size:2.2rem}h2{font-size:1.3rem}h3{font-size:1.05rem}
+p{margin:0 0 10px}.mute{color:var(--mute);font-size:.9rem}
+header{background:var(--hero);color:var(--herofg);border-radius:24px;padding:24px 20px}header p{margin:0}header .mute{color:var(--herofg);opacity:.75}
+section,.card{background:var(--card);border-radius:20px;padding:20px;margin-top:14px;box-shadow:var(--shadow)}
+.card{background:var(--soft);box-shadow:none}
+button,input,select,textarea{font:inherit;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;max-width:100%}
+button{cursor:pointer;font-weight:700}button:disabled{opacity:.5;cursor:default}button.p{background:var(--accent);color:var(--on);border-color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 textarea,input[type=text]{width:100%;box-sizing:border-box}
-nav,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;background:var(--bg)}
+nav button{flex:none;border-radius:999px;background:var(--card)}nav button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+details{background:var(--card);border-radius:20px;padding:14px 20px;box-shadow:var(--shadow);margin-top:4px}summary{cursor:pointer;font-weight:700}
 #strip{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:12px}
-#strip button{padding:6px 0;font-variant-numeric:tabular-nums}
-#strip button.done{background:var(--mark)}#strip button.sel{border:2px solid var(--accent);font-weight:700}
-label.task{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
-label.task input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
-label.task span{min-width:0}label.task small{display:block;color:var(--mute)}
-#clock{font:700 2rem "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;margin-right:auto}
-.entry{border-top:1px solid var(--line);padding:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.scroll{overflow-x:auto}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.stat{border:1px solid var(--line);border-radius:8px;padding:10px}.stat b{display:block;font:700 1.6rem "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
-.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--accent)}
-.big{font-size:1.3rem;text-align:center;padding:24px 8px}.clock{font:700 1.8rem "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;margin-right:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 10px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+#strip button{padding:6px 0;border-radius:8px;font-variant-numeric:tabular-nums}
+#strip button.done{background:var(--mark);color:var(--markfg)}#strip button.sel{border:2px solid var(--accent)}
+label.task{display:flex;gap:12px;padding:14px;margin-top:8px;border-radius:14px;background:var(--soft);cursor:pointer}
+label.task input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+label.task span{min-width:0;font-weight:700}label.task small{display:block;color:var(--mute);font-weight:400}
+#clock,.clock{font:700 2rem "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;margin-right:auto}
+.entry{border-top:1px solid var(--line);padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{background:var(--soft);border-radius:16px;padding:14px}.stat b{display:block;font:700 1.8rem "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:4px 0 14px}.bar i{display:block;height:100%;background:var(--accent)}
+.big{font-size:1.3rem;text-align:center;padding:24px 8px}
+#xQ{font:700 1.35rem/1.35 "Bricolage Grotesque",sans-serif;white-space:pre-wrap;margin:14px 0}
+#xRec{color:var(--rec);font-weight:700}
+audio{width:100%;margin:6px 0}
 </style>
 <main>
-<h1>Band Seven planner</h1>
-<p id="status" class="mute" role="status">Loading your saved work…</p>
-<div id="strip" aria-label="60 days"></div>
-<nav id="tabs"></nav>
+<header><h1>Band Seven planner</h1><p>Your road to IELTS 7+</p><p id="status" class="mute" role="status">Loading your saved work…</p></header>
+<nav id="tabs" aria-label="Sections"></nav>
+<details><summary>60-day calendar</summary><div id="strip" aria-label="60 days"></div></details>
 
 <div id="dash" hidden>
  <section><h2>Your progress</h2><div class="stats" id="stats"></div><p></p><div class="row"><label for="examDate">Exam date</label><input type="date" id="examDate" value="2027-02-26"></div></section>
@@ -50,8 +56,15 @@ label.task span{min-width:0}label.task small{display:block;color:var(--mute)}
 
 <div id="practice" hidden>
  <section><h2>Writing room</h2><div class="row"><select id="wTask" aria-label="Task"><option value="2">Task 2 · 40 min</option><option value="1">Task 1 · 20 min</option></select><button id="wNew">New question</button></div><p></p><div id="wQ" class="entry"></div><div class="row"><span class="clock" id="wClock">40:00</span><button class="p" id="wGo">Start timer</button></div><p></p><textarea id="wText" rows="12" aria-label="Your essay" placeholder="Write your answer here. Your draft is saved."></textarea><p class="mute" id="wCount"></p><button class="p" id="wSave">Save to My log</button></section>
- <section><h2>Speaking Part 2</h2><button id="sNew">New cue card</button><div id="sQ" class="entry"></div><div class="row"><span class="clock" id="sClock">1:00</span><button class="p" id="sGo">Start 1 min to prepare</button></div><p class="mute">Record yourself on your phone, then type the main sentences in My log for feedback.</p></section>
  <p class="mute">Questions and Task 1 figures here are AI-made practice material.</p>
+</div>
+
+<div id="speak" hidden>
+ <section><h2>Speaking exam room</h2><p class="mute">The same three parts as the real test. The questions are AI-made practice, not real exam papers.</p>
+ <div class="row"><select id="xPart" aria-label="Which part"><option value="all">Full test · 11–14 min</option><option value="1">Part 1 · Interview</option><option value="2">Part 2 · Long turn</option><option value="3">Part 3 · Discussion</option></select><button id="xNew">Change topic</button></div>
+ <div class="card"><div id="xStep" class="mute"></div><div id="xQ"></div><div class="row"><span class="clock" id="xClock">0:00</span><span id="xRec" role="status"></span></div></div><p></p>
+ <div class="row"><button class="p" id="xStart">Start and record</button><button id="xNext" hidden>Next</button><button id="xSay" hidden>Hear question again</button><button id="xEnd" hidden>Finish</button></div></section>
+ <section><h2>My recordings</h2><p class="mute">Recordings stay in this browser on this device.</p><div id="recs"></div></section>
 </div>
 
 <div id="words" hidden>
@@ -160,8 +173,7 @@ function entryPrompt(e){
 
 const T2=["Some people believe university education should be free for everyone. To what extent do you agree or disagree?","Some think children should learn a foreign language at primary school. Discuss both views and give your opinion.","Many people now work from home. Do the advantages outweigh the disadvantages?","Traffic is a serious problem in many cities. What are the causes, and what can be done?","Some people say governments should spend money on public transport rather than new roads. Do you agree or disagree?","Young people spend a lot of time on social media. Why is this, and is it a positive or negative development?","Some believe success comes from hard work, others from natural talent. Discuss both views and give your opinion.","More people are moving from villages to cities. What problems does this cause, and how can they be solved?"];
 const T1=["The figures show students using a library (practice data).\n2010: men 400, women 500. 2015: men 550, women 800. 2020: men 500, women 950.\nSummarise the main features and make comparisons.","The figures show how people travel to work in one town, in percent (practice data).\n2000: car 55, bus 30, bicycle 10, walking 5. 2020: car 40, bus 25, bicycle 25, walking 10.\nSummarise the main features and make comparisons.","The figures show average monthly rainfall in mm (practice data).\nCity A: Jan 90, Apr 60, Jul 20, Oct 70. City B: Jan 30, Apr 50, Jul 110, Oct 45.\nSummarise the main features and make comparisons."];
-const CUES=["a teacher who helped you","a place you like to study","a skill you want to learn","a book or film that taught you something","a difficult decision you made","a trip you enjoyed","a useful app or website","a goal you want to achieve"].map(x=>"Describe "+x+". You should say: what or who it is, how you know about it, why it matters to you, and explain how you feel about it.");
-let qi={w:0,s:0},card=null,shown=false,draftTimer;
+let qi={w:0},card=null,shown=false,draftTimer;
 const later=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
 const ids=p=>Object.keys(docs).filter(k=>k.startsWith(p)).sort();
 function bar(name,value,max,label){const d=el("div"),b=el("div",null,"bar"),i=el("i");i.style.width=Math.min(100,value/max*100)+"%";b.append(i);d.append(el("div",name+" · "+label),b);return d}
@@ -189,7 +201,7 @@ function renderExtra(){
  $("cardBtns").replaceChildren(...(!card?[]:shown?[btn("I knew it",()=>answer(true),"p"),btn("Review tomorrow",()=>answer(false))]:[btn("Show meaning",()=>{shown=true;render()},"p")]));
  $("wordList").replaceChildren(...ids("word-").reverse().map(k=>{const d=el("div",docs[k].w+" — "+docs[k].m+" ","entry");d.append(del(k));return d}));
  const dr=get("draft");if(document.activeElement!==$("wText")&&!draftTimer&&dr.text!=null){$("wText").value=dr.text;$("wTask").value=dr.task;qi.w=dr.q}
- const list=$("wTask").value==="1"?T1:T2;$("wQ").textContent=list[qi.w%list.length];$("sQ").textContent=CUES[qi.s%CUES.length];countWords();
+ const list=$("wTask").value==="1"?T1:T2;$("wQ").textContent=list[qi.w%list.length];countWords();
 }
 function flushDraft(){clearTimeout(draftTimer);draftTimer=null;save("draft",{text:$("wText").value.slice(0,20000),task:$("wTask").value,q:qi.w})}
 $("wText").oninput=()=>{countWords();clearTimeout(draftTimer);draftTimer=setTimeout(flushDraft,1200)};
@@ -199,21 +211,58 @@ function countdown(clock,button,secs,label,onEnd){let t=null,left=secs,end=0;con
  $(button).onclick=()=>{if(t){halt();$(button).textContent="Continue";return}if(!left)left=secs;end=Date.now()+left*1000;$(button).textContent="Pause";t=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));paint();if(!left){halt();$(button).textContent=label;if(onEnd)onEnd(api)}},500)};
  return api}
 const wTimer=countdown("wClock","wGo",2400,"Start timer",()=>status("Time is up. Check your answer."));
-let talking=false;
-const sTimer=countdown("sClock","sGo",60,"Start 1 min to prepare",api=>{talking=!talking;if(talking)api.set(120,"Start 2 min talk");else{api.set(60,"Start 1 min to prepare");status("Well done. Listen to your recording.")}});
 function newQuestion(){qi.w++;const two=$("wTask").value==="2";wTimer.set(two?2400:1200,"Start timer");$("wText").value="";flushDraft()}
 $("wNew").onclick=()=>{if($("wText").value.trim()&&$("wNew").textContent==="New question"){$("wNew").textContent="Tap again to clear draft";return}$("wNew").textContent="New question";newQuestion()};
 $("wTask").onchange=()=>{wTimer.set($("wTask").value==="2"?2400:1200,"Start timer");flushDraft()};
 $("wSave").onclick=()=>{const text=$("wText").value.trim();if(!text)return;save("note-"+Date.now(),{kind:"Essay",date:today(),q:$("wQ").textContent,text:text.slice(0,20000),type:""});show("log")};
-$("sNew").onclick=()=>{qi.s++;talking=false;sTimer.set(60,"Start 1 min to prepare");render()};
 $("wordForm").onsubmit=e=>{e.preventDefault();const w=$("wWord").value.trim(),m=$("wMean").value.trim();if(!w||!m)return;save("word-"+Date.now(),{w:w.slice(0,200),m:m.slice(0,500),box:0,due:later(0)});$("wWord").value=$("wMean").value=""};
 $("examDate").onchange=()=>patch("settings",{exam:$("examDate").value});
+const SETS=[
+["Work or study","Do you work or are you a student?","What do you like most about it?","Is there anything you would change?","What do you plan to do in the future?","Home town","Where is your home town?","What is it known for?","Has it changed much recently?","Would you like to live there in the future?","a teacher who helped you","who this person was","what they taught you","how they helped you","and explain why you remember them","What makes a good teacher?","Do you think technology will replace teachers? Why?","Should teachers be paid more?","How is education today different from the past?"],
+["Daily routine","What time do you usually get up?","Which part of the day do you like best?","Is your weekend routine different?","Would you like to change your routine?","Music","What kind of music do you enjoy?","When do you listen to music?","Did you learn an instrument as a child?","Is music important in your country?","a skill you would like to learn","what the skill is","how you would learn it","how long it would take","and explain why you want to learn it","Which skills are most useful for young people today?","Is it easier for children or adults to learn new skills?","Should schools teach practical skills?","How will the skills people need change in the future?"],
+["Reading","Do you like reading?","What did you read as a child?","Do you prefer paper books or screens?","Do people in your country read a lot?","Weather","What is the weather like where you live?","Which season do you prefer?","Does the weather affect your mood?","Would you like to live in a hotter place?","a journey you enjoyed","where you went","who you went with","what you did there","and explain why you enjoyed it","Why do people like to travel?","What are the disadvantages of tourism?","How has transport changed in your country?","Will people travel more or less in the future?"],
+["Mobile phones","How often do you use your phone?","What do you use it for most?","Do you ever turn it off?","At what age should children get a phone?","Food","What is your favourite food?","Can you cook?","Do you prefer eating at home or outside?","Has your diet changed since childhood?","a website or app you find useful","what it is","how you found it","what you use it for","and explain why it is useful to you","How has the internet changed the way people learn?","Can we trust information online?","Should governments control social media?","Is technology making people less sociable?"],
+["Friends","Do you prefer a few close friends or many friends?","How did you meet your best friend?","What do you usually do together?","Is it easy to make friends as an adult?","Sport","Do you play any sport?","Do you like watching sport?","Which sport is popular in your country?","Did you do sport at school?","a goal you want to achieve","what the goal is","when you set it","what you are doing to reach it","and explain why it matters to you","Why do some people give up on their goals?","Is success the result of hard work or luck?","Do parents put too much pressure on children?","How do people measure success today?"]];
+let set=Math.floor(Math.random()*SETS.length),steps=[],at=0,tickX,stepStart=0,rec,stream,chunks=[],running=false,starting=false;
+function buildSteps(part){const t=SETS[set],out=[],add=(p,label,q,limit)=>{if(part==="all"||part===p)out.push({p,label,q,limit})};
+ [[0,1],[5,6]].forEach(([h,f])=>{for(let i=0;i<4;i++)add("1","Part 1 · "+t[h],t[f+i])});
+ const cue="Describe "+t[10]+".\n\nYou should say:\n• "+t[11]+"\n• "+t[12]+"\n• "+t[13]+"\n• "+t[14];
+ add("2","Part 2 · Prepare, 1 minute",cue,60);add("2","Part 2 · Speak, up to 2 minutes",cue,120);
+ for(let i=15;i<19;i++)add("3","Part 3 · Discussion",t[i]);return out}
+function idle(){const n=buildSteps($("xPart").value);$("xStep").textContent="Topic set "+(set+1)+" of "+SETS.length;$("xQ").textContent="Press Start. The examiner asks the first question: "+(n[0].p==="2"?"a cue card.":n[0].p==="3"?"a discussion question.":"an interview question.");$("xClock").textContent="0:00"}
+function say(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function showStep(){const x=steps[at];stepStart=Date.now();$("xStep").textContent=x.label+" · "+(at+1)+" of "+steps.length;$("xQ").textContent=x.q;$("xNext").textContent=at===steps.length-1?"Finish test":"Next";
+ say(x.limit===60?"Here is your topic. You have one minute to prepare. "+x.q:x.limit===120?"Please start speaking now.":x.q)}
+function next(){if(at<steps.length-1){at++;showStep()}else finish()}
+function tickExam(){const x=steps[at],t=Math.floor((Date.now()-stepStart)/1000),v=x.limit?Math.max(0,x.limit-t):t;$("xClock").textContent=Math.floor(v/60)+":"+pad(v%60);if(x.limit&&!v)next()}
+function controls(on){running=on;["xNext","xSay","xEnd"].forEach(i=>$(i).hidden=!on);$("xStart").hidden=on;$("xPart").disabled=on;$("xNew").disabled=on}
+$("xStart").onclick=async()=>{if(starting)return;starting=true;$("xRec").textContent="Asking for the microphone…";
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>chunks.push(e.data);rec.start(1000);$("xRec").textContent="● Recording"}
+ catch(e){rec=null;if(stream)stream.getTracks().forEach(t=>t.stop());$("xRec").textContent="No microphone here, so this test is not recorded."}
+ starting=false;steps=buildSteps($("xPart").value);at=0;controls(true);showStep();tickX=setInterval(tickExam,500)};
+function finish(){if(!running)return;clearInterval(tickX);try{speechSynthesis.cancel()}catch(e){}controls(false);
+ const part=$("xPart"),name=part.options[part.selectedIndex].text.split(" · ")[0]+": "+SETS[set][10],r=rec;rec=null;
+ $("xStep").textContent="Done";$("xQ").textContent="Well done. Listen back and note long pauses and repeated words.";$("xRec").textContent="";
+ if(r){r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const id=Date.now();store("put",{id,name,date:today(),blob:new Blob(chunks,{type:r.mimeType})}).then(listRecs)};r.stop()}}
+$("xNext").onclick=next;$("xEnd").onclick=finish;$("xSay").onclick=()=>say(steps[at].q);
+$("xNew").onclick=()=>{set=(set+1)%SETS.length;idle()};$("xPart").onchange=idle;
+let memory=[],idb;
+function openDb(){if(!idb)idb=new Promise((ok,no)=>{const q=indexedDB.open("band7audio",1);q.onupgradeneeded=()=>q.result.createObjectStore("r",{keyPath:"id"});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});return idb}
+async function store(op,val){try{const d=await openDb();return await new Promise((ok,no)=>{const t=d.transaction("r",op==="getAll"?"readonly":"readwrite"),q=t.objectStore("r")[op](val);t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})}
+ catch(e){if(op==="put"){memory.push(val);status("This recording could not be saved. It is kept only until you close the page.")}if(op==="delete")memory=memory.filter(m=>m.id!==val);return op==="getAll"?[]:null}}
+let urls=[];
+async function listRecs(){const saved=await store("getAll")||[],all=[...saved,...memory].sort((a,b)=>b.id-a.id);urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+ $("recs").replaceChildren(...(all.length?all.map(r=>{const d=el("div",null,"entry"),a=el("audio"),u=URL.createObjectURL(r.blob);urls.push(u);a.controls=true;a.src=u;d.append(el("strong",r.name+" · "+r.date),a);
+  const row=el("div",null,"row"),x=el("button","Delete");x.onclick=()=>{if(x.textContent==="Delete"){x.textContent="Tap again to delete"}else store("delete",r.id).then(listRecs)};row.append(x);
+  if(!window.claude){const l=el("a","Download");l.href=u;l.download="speaking-"+r.date+(r.blob.type.includes("mp4")?".m4a":".webm");l.style.color="var(--accent)";row.append(l)}
+  d.append(row);return d}):[el("p","No recordings yet. Start a test to make your first one.","mute")]))}
+idle();listRecs();
 function del(id){const b=el("button","Delete");b.onclick=()=>{if(b.textContent==="Delete"){b.textContent="Tap again to delete"}else save(id,null)};return b}
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
 function jump(){const s=new Date((get("settings").date||$("startDate").value)+"T00:00"),n=Math.floor((Date.now()-s)/864e5)+1;day=Math.min(60,Math.max(1,n||1))}
 
 for(let i=1;i<=60;i++){const b=el("button",i);b.setAttribute("aria-label","Day "+i);b.onclick=()=>{flushNote();day=i;show("today");render()};$("strip").append(b)}
-const VIEWS=[["dash","Dashboard"],["today","Today"],["practice","Practice"],["words","Words"],["plan","2-month plan"],["time","Timetable"],["methods","Study methods"],["log","My log"]];
+const VIEWS=[["dash","Dashboard"],["today","Today"],["practice","Writing"],["speak","Speaking"],["words","Words"],["plan","2-month plan"],["time","Timetable"],["methods","Study methods"],["log","My log"]];
 function show(v){VIEWS.forEach(([id])=>$(id).hidden=id!==v);[...$("tabs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))}
 VIEWS.forEach(([id,n])=>{const b=el("button",n);b.dataset.v=id;b.onclick=()=>show(id);$("tabs").append(b)});
 METHODS.forEach(([h,p])=>{const s=el("section");s.append(el("h3",h),el("p",p));$("methods").append(s)});
